@@ -100,6 +100,12 @@ fun NavGraph(navController: NavHostController, onAuthenticated: () -> Unit) {
                 navController.navigate(TeamsDestination) {
                     popUpTo<HomeDestination> { inclusive = true }
                 }
+            }, goToMatchDetailsScreen = { matchId ->
+                navController.navigate(
+                    MatchDetailsDestination(
+                        matchId, MatchDetailsScreenOriginator.MATCH_LIST_SCREEN
+                    )
+                )
             }, goToProfileScreen = { navController.navigate(ProfileDestination) })
         }
 

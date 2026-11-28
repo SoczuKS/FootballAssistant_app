@@ -121,7 +121,7 @@ fun MatchListScreen(
                     }
 
                     is ApiListStatus.Error -> ErrorContent(
-                        message = "", onRetry = matchViewModel::load
+                        message = status.message, onRetry = matchViewModel::load
                     )
 
                     is ApiListStatus.Success -> {

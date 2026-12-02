@@ -3,7 +3,7 @@ package com.soczuks.footballassistant.ui.team
 import android.content.Context
 import androidx.annotation.StringRes
 import com.soczuks.footballassistant.R
-import com.soczuks.footballassistant.api.model.response.TeamStatusCode
+import com.soczuks.footballassistant.api.model.response.status.TeamStatusCode
 
 object TeamStatusMessageMapper {
     @StringRes

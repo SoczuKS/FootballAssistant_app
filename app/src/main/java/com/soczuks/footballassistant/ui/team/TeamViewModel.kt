@@ -7,7 +7,7 @@ import com.soczuks.footballassistant.R
 import com.soczuks.footballassistant.api.FootballAssistantApi
 import com.soczuks.footballassistant.api.model.Team
 import com.soczuks.footballassistant.api.model.request.team.TeamAddRequest
-import com.soczuks.footballassistant.api.model.response.TeamStatusCode
+import com.soczuks.footballassistant.api.model.response.status.TeamStatusCode
 import com.soczuks.footballassistant.data.SessionManager
 import com.soczuks.footballassistant.ui.common.ApiActionStatus
 import com.soczuks.footballassistant.ui.common.ApiListStatus

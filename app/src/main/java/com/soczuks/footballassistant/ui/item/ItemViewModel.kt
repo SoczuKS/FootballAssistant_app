@@ -7,7 +7,7 @@ import com.soczuks.footballassistant.R
 import com.soczuks.footballassistant.api.FootballAssistantApi
 import com.soczuks.footballassistant.api.model.Item
 import com.soczuks.footballassistant.api.model.request.item.ItemAddRequest
-import com.soczuks.footballassistant.api.model.response.ItemStatusCode
+import com.soczuks.footballassistant.api.model.response.status.ItemStatusCode
 import com.soczuks.footballassistant.ui.common.ApiActionStatus
 import com.soczuks.footballassistant.ui.common.ApiListStatus
 import dagger.hilt.android.lifecycle.HiltViewModel

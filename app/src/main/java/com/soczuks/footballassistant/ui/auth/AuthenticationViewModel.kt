@@ -7,7 +7,7 @@ import com.soczuks.footballassistant.R
 import com.soczuks.footballassistant.api.FootballAssistantApi
 import com.soczuks.footballassistant.api.model.request.auth.LoginRequest
 import com.soczuks.footballassistant.api.model.request.auth.RegisterRequest
-import com.soczuks.footballassistant.api.model.response.AuthStatusCode
+import com.soczuks.footballassistant.api.model.response.status.AuthStatusCode
 import com.soczuks.footballassistant.data.SessionManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext

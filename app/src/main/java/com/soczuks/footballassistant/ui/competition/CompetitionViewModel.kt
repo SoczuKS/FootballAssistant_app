@@ -8,7 +8,7 @@ import com.soczuks.footballassistant.api.FootballAssistantApi
 import com.soczuks.footballassistant.api.model.Competition
 import com.soczuks.footballassistant.api.model.request.competition.CompetitionAddRequest
 import com.soczuks.footballassistant.api.model.request.competition.CompetitionItemAssignmentRequest
-import com.soczuks.footballassistant.api.model.response.CompetitionStatusCode
+import com.soczuks.footballassistant.api.model.response.status.CompetitionStatusCode
 import com.soczuks.footballassistant.ui.common.ApiActionStatus
 import com.soczuks.footballassistant.ui.common.ApiListStatus
 import dagger.hilt.android.lifecycle.HiltViewModel

@@ -1,4 +1,4 @@
-package com.soczuks.footballassistant.api.model.response
+package com.soczuks.footballassistant.api.model.response.status
 
 object CompetitionStatusCodes {
     const val SUCCESS_STATUS_CODE = 5000

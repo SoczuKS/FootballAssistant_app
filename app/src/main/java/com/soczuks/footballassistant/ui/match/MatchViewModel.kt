@@ -9,7 +9,7 @@ import com.soczuks.footballassistant.api.model.Match
 import com.soczuks.footballassistant.api.model.request.match.MatchAddRequest
 import com.soczuks.footballassistant.api.model.request.match.MatchItemCheckInRequest
 import com.soczuks.footballassistant.api.model.request.match.MatchUpdateRequest
-import com.soczuks.footballassistant.api.model.response.MatchStatusCode
+import com.soczuks.footballassistant.api.model.response.status.MatchStatusCode
 import com.soczuks.footballassistant.ui.common.ApiActionStatus
 import com.soczuks.footballassistant.ui.common.ApiListStatus
 import dagger.hilt.android.lifecycle.HiltViewModel

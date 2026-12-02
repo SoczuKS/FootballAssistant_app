@@ -116,4 +116,19 @@
     <string name="emails_do_not_match">Email addresses do not match.</string>
     <string name="logout_button">Log out</string>
     <string name="login_required_after_credential_change">Your email or password changed. Please sign in again.</string>
+    <string name="auth_invalid_email">Enter a valid email address.</string>
+    <string name="auth_invalid_password">Enter a valid password.</string>
+    <string name="auth_invalid_login">Enter valid login details.</string>
+    <string name="auth_existing_user">An account with this email already exists.</string>
+    <string name="auth_missing_activation_token">The activation link is missing its activation token.</string>
+    <string name="auth_invalid_credentials">The email or password is incorrect.</string>
+    <string name="auth_account_not_activated">Activate your account before signing in.</string>
+    <string name="auth_missing_refresh_token">Your session is missing a refresh token. Sign in again.</string>
+    <string name="auth_user_not_found">No account was found for these details.</string>
+    <string name="auth_activation_token_not_found">The activation link is invalid or has already been used.</string>
+    <string name="auth_invalid_request">The request is invalid. Check your details and try again.</string>
+    <string name="auth_activation_token_expired">The activation link has expired. Request a new one.</string>
+    <string name="auth_invalid_firstname">Enter a valid first name.</string>
+    <string name="auth_invalid_lastname">Enter a valid last name.</string>
+    <string name="auth_success">Operation completed successfully.</string>
 </resources>

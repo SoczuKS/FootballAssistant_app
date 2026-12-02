@@ -7,6 +7,7 @@ import com.soczuks.footballassistant.R
 import com.soczuks.footballassistant.api.FootballAssistantApi
 import com.soczuks.footballassistant.api.model.request.auth.LoginRequest
 import com.soczuks.footballassistant.api.model.request.auth.RegisterRequest
+import com.soczuks.footballassistant.api.model.response.AuthStatusCode
 import com.soczuks.footballassistant.data.SessionManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -34,12 +35,18 @@ class AuthenticationViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (AuthStatusCode.fromStatusCode(body.statusCode) == AuthStatusCode.SUCCESS) {
                         sessionManager.saveTokens(body.data.accessToken, body.data.refreshToken)
                         sessionManager.saveUserId(body.data.userId)
                         _authenticationStatus.value = AuthenticationStatus.LoginSuccess
                     } else {
-                        _authenticationStatus.value = AuthenticationStatus.Error(body.message)
+                        _authenticationStatus.value = AuthenticationStatus.Error(
+                            AuthStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.login_failed
+                            )
+                        )
                     }
                 } else {
                     _authenticationStatus.value =
@@ -61,10 +68,16 @@ class AuthenticationViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (AuthStatusCode.fromStatusCode(body.statusCode) == AuthStatusCode.SUCCESS) {
                         _authenticationStatus.value = AuthenticationStatus.RegistrationSuccess
                     } else {
-                        _authenticationStatus.value = AuthenticationStatus.Error(body.message)
+                        _authenticationStatus.value = AuthenticationStatus.Error(
+                            AuthStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.registration_failed
+                            )
+                        )
                     }
                 } else {
                     _authenticationStatus.value =

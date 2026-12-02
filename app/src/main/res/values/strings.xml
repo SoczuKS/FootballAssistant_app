@@ -135,4 +135,6 @@
     <string name="team_success">Team operation completed successfully.</string>
     <string name="match_invalid_request">The match request is invalid. Check the details and try again.</string>
     <string name="match_success">Match operation completed successfully.</string>
+    <string name="item_invalid_request">The item request is invalid. Check the details and try again.</string>
+    <string name="item_success">Item operation completed successfully.</string>
 </resources>

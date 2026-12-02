@@ -7,6 +7,7 @@ import com.soczuks.footballassistant.R
 import com.soczuks.footballassistant.api.FootballAssistantApi
 import com.soczuks.footballassistant.api.model.Item
 import com.soczuks.footballassistant.api.model.request.item.ItemAddRequest
+import com.soczuks.footballassistant.api.model.response.ItemStatusCode
 import com.soczuks.footballassistant.ui.common.ApiActionStatus
 import com.soczuks.footballassistant.ui.common.ApiListStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -47,10 +48,16 @@ class ItemViewModel @Inject constructor(
             try {
                 val response = api.getItems()
                 if (response.isSuccessful && response.body() != null) {
-                    if (response.body()!!.statusCode == 0) {
+                    if (ItemStatusCode.fromStatusCode(response.body()!!.statusCode) == ItemStatusCode.SUCCESS) {
                         _listStatus.value = ApiListStatus.Success(response.body()!!.data.items)
                     } else {
-                        _listStatus.value = ApiListStatus.Error(response.body()!!.message)
+                        _listStatus.value = ApiListStatus.Error(
+                            ItemStatusMessageMapper.getMessage(
+                                context,
+                                response.body()!!.statusCode,
+                                R.string.item_load_error
+                            )
+                        )
                     }
                 } else {
                     _listStatus.value =
@@ -78,10 +85,16 @@ class ItemViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (ItemStatusCode.fromStatusCode(body.statusCode) == ItemStatusCode.SUCCESS) {
                         _itemAddStatus.value = ApiActionStatus.Success
                     } else {
-                        _itemAddStatus.value = ApiActionStatus.Error(body.message)
+                        _itemAddStatus.value = ApiActionStatus.Error(
+                            ItemStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.item_add_error
+                            )
+                        )
                     }
                 } else {
                     _itemAddStatus.value =
@@ -107,12 +120,18 @@ class ItemViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (ItemStatusCode.fromStatusCode(body.statusCode) == ItemStatusCode.SUCCESS) {
                         _itemDeleteStatus.value = ApiActionStatus.Success
                         onSuccess()
                         load()
                     } else {
-                        _itemDeleteStatus.value = ApiActionStatus.Error(body.message)
+                        _itemDeleteStatus.value = ApiActionStatus.Error(
+                            ItemStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.item_delete_error
+                            )
+                        )
                     }
                 } else {
                     _itemDeleteStatus.value =

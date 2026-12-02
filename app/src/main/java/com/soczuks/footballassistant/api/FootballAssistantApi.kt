@@ -48,7 +48,7 @@ interface FootballAssistantApi {
     @POST("auth/change_user_data")
     suspend fun changeUserData(@Body request: ChangeUserDataRequest): Response<MessageResponse>
 
-    @GET("auth/logout")
+    @POST("auth/logout")
     suspend fun logout(): Response<MessageResponse>
 
     @GET("app/latest")

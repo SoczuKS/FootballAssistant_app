@@ -7,6 +7,7 @@ import com.soczuks.footballassistant.R
 import com.soczuks.footballassistant.api.FootballAssistantApi
 import com.soczuks.footballassistant.api.model.Team
 import com.soczuks.footballassistant.api.model.request.team.TeamAddRequest
+import com.soczuks.footballassistant.api.model.response.TeamStatusCode
 import com.soczuks.footballassistant.data.SessionManager
 import com.soczuks.footballassistant.ui.common.ApiActionStatus
 import com.soczuks.footballassistant.ui.common.ApiListStatus
@@ -60,10 +61,16 @@ class TeamViewModel @Inject constructor(
             try {
                 val response = api.getTeams()
                 if (response.isSuccessful && response.body() != null) {
-                    if (response.body()!!.statusCode == 0) {
+                    if (TeamStatusCode.fromStatusCode(response.body()!!.statusCode) == TeamStatusCode.SUCCESS) {
                         _listStatus.value = ApiListStatus.Success(response.body()!!.data.teams)
                     } else {
-                        _listStatus.value = ApiListStatus.Error(response.body()!!.message)
+                        _listStatus.value = ApiListStatus.Error(
+                            TeamStatusMessageMapper.getMessage(
+                                context,
+                                response.body()!!.statusCode,
+                                R.string.team_load_error
+                            )
+                        )
                     }
                 } else {
                     _listStatus.value =
@@ -97,10 +104,16 @@ class TeamViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (TeamStatusCode.fromStatusCode(body.statusCode) == TeamStatusCode.SUCCESS) {
                         _addStatus.value = ApiActionStatus.Success
                     } else {
-                        _addStatus.value = ApiActionStatus.Error(body.message)
+                        _addStatus.value = ApiActionStatus.Error(
+                            TeamStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.team_add_error
+                            )
+                        )
                     }
                 } else {
                     _addStatus.value =
@@ -126,10 +139,16 @@ class TeamViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (TeamStatusCode.fromStatusCode(body.statusCode) == TeamStatusCode.SUCCESS) {
                         _joinStatus.value = ApiActionStatus.Success
                     } else {
-                        _joinStatus.value = ApiActionStatus.Error(body.message)
+                        _joinStatus.value = ApiActionStatus.Error(
+                            TeamStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.team_join_error
+                            )
+                        )
                     }
                 } else {
                     _joinStatus.value =
@@ -156,10 +175,16 @@ class TeamViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (TeamStatusCode.fromStatusCode(body.statusCode) == TeamStatusCode.SUCCESS) {
                         _leaveStatus.value = ApiActionStatus.Success
                     } else {
-                        _leaveStatus.value = ApiActionStatus.Error(body.message)
+                        _leaveStatus.value = ApiActionStatus.Error(
+                            TeamStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.team_leave_error
+                            )
+                        )
                     }
                 } else {
                     _leaveStatus.value =

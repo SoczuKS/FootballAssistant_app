@@ -131,4 +131,6 @@
     <string name="auth_invalid_firstname">Enter a valid first name.</string>
     <string name="auth_invalid_lastname">Enter a valid last name.</string>
     <string name="auth_success">Operation completed successfully.</string>
+    <string name="team_invalid_request">The team request is invalid. Check the details and try again.</string>
+    <string name="team_success">Team operation completed successfully.</string>
 </resources>

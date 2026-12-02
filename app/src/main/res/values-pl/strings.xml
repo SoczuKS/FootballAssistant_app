@@ -116,4 +116,6 @@
     <string name="emails_do_not_match">Adresy e-mail nie są zgodne.</string>
     <string name="logout_button">Wyloguj</string>
     <string name="login_required_after_credential_change">Adres e-mail lub hasło zostały zmienione. Zaloguj się ponownie.</string>
+    <string name="team_invalid_request">Żądanie dotyczące zespołu jest nieprawidłowe. Sprawdź dane i spróbuj ponownie.</string>
+    <string name="team_success">Operacja na zespole zakończyła się pomyślnie.</string>
 </resources>

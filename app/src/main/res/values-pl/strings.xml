@@ -122,4 +122,6 @@
     <string name="match_success">Operacja na meczu zakończyła się pomyślnie.</string>
     <string name="item_invalid_request">Żądanie dotyczące przedmiotu jest nieprawidłowe. Sprawdź dane i spróbuj ponownie.</string>
     <string name="item_success">Operacja na przedmiocie zakończyła się pomyślnie.</string>
+    <string name="competition_invalid_request">Żądanie dotyczące rozgrywek jest nieprawidłowe. Sprawdź dane i spróbuj ponownie.</string>
+    <string name="competition_success">Operacja na rozgrywkach zakończyła się pomyślnie.</string>
 </resources>

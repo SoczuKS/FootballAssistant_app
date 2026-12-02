@@ -8,6 +8,7 @@ import com.soczuks.footballassistant.api.FootballAssistantApi
 import com.soczuks.footballassistant.api.model.Competition
 import com.soczuks.footballassistant.api.model.request.competition.CompetitionAddRequest
 import com.soczuks.footballassistant.api.model.request.competition.CompetitionItemAssignmentRequest
+import com.soczuks.footballassistant.api.model.response.CompetitionStatusCode
 import com.soczuks.footballassistant.ui.common.ApiActionStatus
 import com.soczuks.footballassistant.ui.common.ApiListStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -48,11 +49,17 @@ class CompetitionViewModel @Inject constructor(
             try {
                 val response = api.getCompetitions()
                 if (response.isSuccessful && response.body() != null) {
-                    if (response.body()!!.statusCode == 0) {
+                    if (CompetitionStatusCode.fromStatusCode(response.body()!!.statusCode) == CompetitionStatusCode.SUCCESS) {
                         _listStatus.value =
                             ApiListStatus.Success(response.body()!!.data.competitions)
                     } else {
-                        _listStatus.value = ApiListStatus.Error(response.body()!!.message)
+                        _listStatus.value = ApiListStatus.Error(
+                            CompetitionStatusMessageMapper.getMessage(
+                                context,
+                                response.body()!!.statusCode,
+                                R.string.competition_load_error
+                            )
+                        )
                     }
                 } else {
                     _listStatus.value =
@@ -85,10 +92,16 @@ class CompetitionViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (CompetitionStatusCode.fromStatusCode(body.statusCode) == CompetitionStatusCode.SUCCESS) {
                         _competitionAddStatus.value = ApiActionStatus.Success
                     } else {
-                        _competitionAddStatus.value = ApiActionStatus.Error(body.message)
+                        _competitionAddStatus.value = ApiActionStatus.Error(
+                            CompetitionStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.competition_add_error
+                            )
+                        )
                     }
                 } else {
                     _competitionAddStatus.value =
@@ -116,10 +129,16 @@ class CompetitionViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (CompetitionStatusCode.fromStatusCode(body.statusCode) == CompetitionStatusCode.SUCCESS) {
                         _itemAssignmentStatus.value = ApiActionStatus.Success
                     } else {
-                        _itemAssignmentStatus.value = ApiActionStatus.Error(body.message)
+                        _itemAssignmentStatus.value = ApiActionStatus.Error(
+                            CompetitionStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.competition_item_assignment_error
+                            )
+                        )
                     }
                 } else {
                     _itemAssignmentStatus.value =

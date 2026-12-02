@@ -118,4 +118,6 @@
     <string name="login_required_after_credential_change">Adres e-mail lub hasło zostały zmienione. Zaloguj się ponownie.</string>
     <string name="team_invalid_request">Żądanie dotyczące zespołu jest nieprawidłowe. Sprawdź dane i spróbuj ponownie.</string>
     <string name="team_success">Operacja na zespole zakończyła się pomyślnie.</string>
+    <string name="match_invalid_request">Żądanie dotyczące meczu jest nieprawidłowe. Sprawdź dane i spróbuj ponownie.</string>
+    <string name="match_success">Operacja na meczu zakończyła się pomyślnie.</string>
 </resources>

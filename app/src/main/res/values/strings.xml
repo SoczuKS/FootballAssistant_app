@@ -133,4 +133,6 @@
     <string name="auth_success">Operation completed successfully.</string>
     <string name="team_invalid_request">The team request is invalid. Check the details and try again.</string>
     <string name="team_success">Team operation completed successfully.</string>
+    <string name="match_invalid_request">The match request is invalid. Check the details and try again.</string>
+    <string name="match_success">Match operation completed successfully.</string>
 </resources>

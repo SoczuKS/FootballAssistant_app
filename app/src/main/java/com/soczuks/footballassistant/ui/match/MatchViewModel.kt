@@ -9,6 +9,7 @@ import com.soczuks.footballassistant.api.model.Match
 import com.soczuks.footballassistant.api.model.request.match.MatchAddRequest
 import com.soczuks.footballassistant.api.model.request.match.MatchItemCheckInRequest
 import com.soczuks.footballassistant.api.model.request.match.MatchUpdateRequest
+import com.soczuks.footballassistant.api.model.response.MatchStatusCode
 import com.soczuks.footballassistant.ui.common.ApiActionStatus
 import com.soczuks.footballassistant.ui.common.ApiListStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -53,10 +54,16 @@ class MatchViewModel @Inject constructor(
             try {
                 val response = api.getMatches()
                 if (response.isSuccessful && response.body() != null) {
-                    if (response.body()!!.statusCode == 0) {
+                    if (MatchStatusCode.fromStatusCode(response.body()!!.statusCode) == MatchStatusCode.SUCCESS) {
                         _listStatus.value = ApiListStatus.Success(response.body()!!.data.matches)
                     } else {
-                        _listStatus.value = ApiListStatus.Error(response.body()!!.message)
+                        _listStatus.value = ApiListStatus.Error(
+                            MatchStatusMessageMapper.getMessage(
+                                context,
+                                response.body()!!.statusCode,
+                                R.string.match_load_error
+                            )
+                        )
                     }
                 } else {
                     _listStatus.value =
@@ -91,10 +98,16 @@ class MatchViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (MatchStatusCode.fromStatusCode(body.statusCode) == MatchStatusCode.SUCCESS) {
                         _addStatus.value = ApiActionStatus.Success
                     } else {
-                        _addStatus.value = ApiActionStatus.Error(body.message)
+                        _addStatus.value = ApiActionStatus.Error(
+                            MatchStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.match_add_error
+                            )
+                        )
                     }
                 } else {
                     _addStatus.value =
@@ -127,10 +140,16 @@ class MatchViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (MatchStatusCode.fromStatusCode(body.statusCode) == MatchStatusCode.SUCCESS) {
                         _checkInStatus.value = ApiActionStatus.Success
                     } else {
-                        _checkInStatus.value = ApiActionStatus.Error(body.message)
+                        _checkInStatus.value = ApiActionStatus.Error(
+                            MatchStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.match_check_in_error
+                            )
+                        )
                     }
                 } else {
                     _checkInStatus.value =
@@ -163,10 +182,16 @@ class MatchViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (MatchStatusCode.fromStatusCode(body.statusCode) == MatchStatusCode.SUCCESS) {
                         _updateStatus.value = ApiActionStatus.Success
                     } else {
-                        _updateStatus.value = ApiActionStatus.Error(body.message)
+                        _updateStatus.value = ApiActionStatus.Error(
+                            MatchStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.match_update_error
+                            )
+                        )
                     }
                 } else {
                     _updateStatus.value =

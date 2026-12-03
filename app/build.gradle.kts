@@ -23,8 +23,8 @@ android {
         applicationId = "com.soczuks.footballassistant"
         minSdk = 31
         targetSdk = 37
-        versionCode = 106
-        versionName = "0.1.6"
+        versionCode = 107
+        versionName = "0.1.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

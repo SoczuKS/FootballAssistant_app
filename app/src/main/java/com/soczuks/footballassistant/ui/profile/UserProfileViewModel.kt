@@ -10,7 +10,9 @@ import com.soczuks.footballassistant.api.model.UserProfile
 import com.soczuks.footballassistant.api.model.request.auth.ChangeEmailRequest
 import com.soczuks.footballassistant.api.model.request.auth.ChangePasswordRequest
 import com.soczuks.footballassistant.api.model.request.auth.ChangeUserDataRequest
+import com.soczuks.footballassistant.api.model.response.status.AuthStatusCode
 import com.soczuks.footballassistant.data.SessionManager
+import com.soczuks.footballassistant.ui.auth.AuthStatusMessageMapper
 import com.soczuks.footballassistant.ui.common.ApiActionStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -67,10 +69,16 @@ class UserProfileViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (AuthStatusCode.fromStatusCode(body.statusCode) == AuthStatusCode.SUCCESS) {
                         _loadStatus.value = UserProfileLoadStatus.Success(body.data.user)
                     } else {
-                        _loadStatus.value = UserProfileLoadStatus.Error(body.message)
+                        _loadStatus.value = UserProfileLoadStatus.Error(
+                            AuthStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.profile_load_error
+                            )
+                        )
                     }
                 } else {
                     _loadStatus.value =
@@ -95,10 +103,16 @@ class UserProfileViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (AuthStatusCode.fromStatusCode(body.statusCode) == AuthStatusCode.SUCCESS) {
                         _changeEmailStatus.value = ApiActionStatus.Success
                     } else {
-                        _changeEmailStatus.value = ApiActionStatus.Error(body.message)
+                        _changeEmailStatus.value = ApiActionStatus.Error(
+                            AuthStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.change_email_error
+                            )
+                        )
                     }
                 } else {
                     _changeEmailStatus.value =
@@ -131,10 +145,16 @@ class UserProfileViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (AuthStatusCode.fromStatusCode(body.statusCode) == AuthStatusCode.SUCCESS) {
                         _changePasswordStatus.value = ApiActionStatus.Success
                     } else {
-                        _changePasswordStatus.value = ApiActionStatus.Error(body.message)
+                        _changePasswordStatus.value = ApiActionStatus.Error(
+                            AuthStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.change_password_error
+                            )
+                        )
                     }
                 } else {
                     _changePasswordStatus.value =
@@ -166,10 +186,16 @@ class UserProfileViewModel @Inject constructor(
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
 
-                    if (body.statusCode == 0) {
+                    if (AuthStatusCode.fromStatusCode(body.statusCode) == AuthStatusCode.SUCCESS) {
                         _changeUserDataStatus.value = ApiActionStatus.Success
                     } else {
-                        _changeUserDataStatus.value = ApiActionStatus.Error(body.message)
+                        _changeUserDataStatus.value = ApiActionStatus.Error(
+                            AuthStatusMessageMapper.getMessage(
+                                context,
+                                body.statusCode,
+                                R.string.change_user_data_error
+                            )
+                        )
                     }
                 } else {
                     _changeUserDataStatus.value =
@@ -197,7 +223,15 @@ class UserProfileViewModel @Inject constructor(
             _logoutStatus.value = ApiActionStatus.Pending
             try {
                 val response = api.logout()
-                if (!response.isSuccessful) {
+                if (response.isSuccessful && response.body() != null) {
+                    val body = response.body()!!
+                    if (AuthStatusCode.fromStatusCode(body.statusCode) != AuthStatusCode.SUCCESS) {
+                        Log.w(
+                            "UserProfileViewModel",
+                            "Remote logout returned non-success auth status ${body.statusCode}"
+                        )
+                    }
+                } else {
                     Log.w(
                         "UserProfileViewModel",
                         "Remote logout returned HTTP ${response.code()}"
